@@ -1,5 +1,6 @@
 import { Router, Route, Switch } from 'wouter';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Analytics } from '@vercel/analytics/react';
 
 // Pages & Layouts
 import { ShowroomHome } from './components/editorial/ShowroomHome';
@@ -30,6 +31,7 @@ const queryClient = new QueryClient({
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
+      <Analytics />
       <Router>
         <RouteEffects />
         <Switch>
